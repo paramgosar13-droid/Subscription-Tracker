@@ -31,12 +31,3 @@ def get_idle_time():
 
     # Convert milliseconds to seconds
     return idle_time / 1000
-
-
-while True:
-
-    idle = get_idle_time()
-
-    print(f"Idle time: {idle:.2f} seconds")
-
-    time.sleep(2)

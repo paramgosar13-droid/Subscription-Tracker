@@ -3,10 +3,8 @@ import win32process
 import psutil
 import time
 
-previous_process = None
 
-while True:
-
+def get_foreground_process():
     try:
 
         # Get the foreground window
@@ -21,14 +19,7 @@ while True:
         # Get process name
         process = psutil.Process(pid)
         process_name = process.name()
-        if previous_process != process_name:
-            print("Application:", process_name)
-            print("Window:", title)
-            print("PID:", pid)
-            print("------------------------")
-        previous_process = process_name
-
-        time.sleep(2)
+        return process_name
 
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         time.sleep(1)
