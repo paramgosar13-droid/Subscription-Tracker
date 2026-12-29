@@ -1,7 +1,7 @@
 import win32gui
 import win32process
 import psutil
-import time
+import logging
 
 
 def get_foreground_process():
@@ -21,5 +21,10 @@ def get_foreground_process():
         process_name = process.name()
         return process_name
 
-    except (psutil.NoSuchProcess, psutil.AccessDenied):
-        time.sleep(1)
+    except psutil.NoSuchProcess:
+        logging.warning("Foreground process no longer exists")
+        return None
+
+    except psutil.AccessDenied:
+        logging.warning("Access denied while retrieving process information")
+        return None
